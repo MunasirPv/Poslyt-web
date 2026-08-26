@@ -12,28 +12,29 @@
     <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://poslyt.online/privacy-policy.html">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <style>
         .page-header {
-            padding-top: 140px;
-            padding-bottom: 50px;
-            background: var(--light);
+            padding-top: 150px;
+            padding-bottom: 60px;
+            background: linear-gradient(135deg, #F9FAFB 0%, #EDE7F6 100%);
             text-align: center;
         }
 
         .policy-content {
-            padding: 50px 0;
+            padding: 60px 0;
             max-width: 800px;
             margin: 0 auto;
         }
 
         .policy-content h2 {
-            font-size: 1.8rem;
-            margin-top: 30px;
-            margin-bottom: 15px;
+            font-size: 1.6rem;
+            margin-top: 36px;
+            margin-bottom: 16px;
             color: var(--dark);
             text-align: left;
         }
@@ -41,14 +42,14 @@
         .policy-content p,
         .policy-content ul {
             font-size: 1rem;
-            color: #555;
+            color: var(--text-secondary);
             margin-bottom: 20px;
             line-height: 1.8;
         }
 
         .policy-content ul {
             list-style-type: disc;
-            padding-left: 20px;
+            padding-left: 24px;
         }
 
         .policy-content li {
@@ -60,17 +61,26 @@
 <body>
 
     <!-- Header -->
-    <header>
+    <header id="site-header">
         <div class="container">
             <nav>
-                <a href="index.html" class="logo">Poslyt<span style="color:var(--dark)">.</span></a>
+                <a href="index.html" class="logo">
+                    Poslyt<span class="logo-badge">POS</span>
+                </a>
+
                 <div class="nav-links">
                     <a href="index.html#features">Features</a>
+                    <a href="index.html#solutions">Solutions</a>
                     <a href="index.html#gallery">Screenshots</a>
-                    <a href="index.html#pricing">Pricing</a>
+                    <a href="index.html#demo">Request Demo</a>
                     <a href="index.html#contact">Contact</a>
                 </div>
-                <a href="index.html#pricing" class="btn">Get Started</a>
+
+                <div class="nav-actions">
+                    <a href="index.html#demo" class="btn btn-primary">
+                        <i class="fas fa-calendar-check"></i> Book a Demo
+                    </a>
+                </div>
             </nav>
         </div>
     </header>
@@ -90,27 +100,20 @@
                 we handle your data when you use our mobile application ("Poslyt").</p>
 
             <h2>1. Data Collection and Usage</h2>
-            <p><strong>Poslyt is an offline-first application.</strong> We do not collect, store, or transmit your
-                personal data, business data, or transaction history to our servers. All data you enter into the app
-                (such as menu items, sales records, and customer details) is stored locally on your device.</p>
+            <p><strong>Poslyt is a cloud-powered restaurant management application.</strong> We collect and store your account information, menu configurations, and sales records securely on protected cloud infrastructure to provide seamless real-time syncing across your devices and counters.</p>
 
             <h2>2. Device Permissions</h2>
             <p>To provide full functionality, Poslyt may request access to certain features on your device:</p>
             <ul>
-                <li><strong>Storage/Files:</strong> Required to save and export PDF/Excel reports, backup your database
-                    locally, and store receipt logs.</li>
-                <li><strong>Bluetooth:</strong> Required to connect to external thermal printers and Sunmi devices for
-                    printing receipts.</li>
+                <li><strong>Storage/Files:</strong> Required to save and export PDF/Excel sales reports, invoices, and receipt logs.</li>
+                <li><strong>Bluetooth & Network:</strong> Required to connect to external thermal printers, Sunmi devices, and sync orders in real time.</li>
             </ul>
 
             <h2>3. Data Security</h2>
-            <p>Since your data is stored locally on your device, you are responsible for maintaining the security of
-                your device. We recommend using device lock features (PIN, fingerprint, etc.) to prevent unauthorized
-                access to your business data.</p>
+            <p>We implement industry-standard security practices, encrypted transmissions, and secure authentication to safeguard your business data against unauthorized access.</p>
 
             <h2>4. Third-Party Services</h2>
-            <p>We do not share your data with third parties. However, the app may use underlying operating system
-                services (like Android's Bluetooth stack) to function.</p>
+            <p>We do not sell or rent your business data to third parties. Data is processed strictly to deliver our cloud POS services.</p>
 
             <h2>5. Changes to This Policy</h2>
             <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new
@@ -120,7 +123,7 @@
             <p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at:</p>
             <p>
                 Email: munasirpv@gmail.com<br>
-                Phone: +91 94007 35527
+                Phone: +91 89073 44527
             </p>
         </div>
     </section>
@@ -128,16 +131,54 @@
     <!-- Footer -->
     <footer id="contact">
         <div class="container">
-            <h2>Get In Touch</h2>
-            <p>Ready to upgrade your food counter? Contact us today.</p>
-            <div class="contact-info">
-                <h3>Poslyt Team</h3>
-                <p>Email: munasirpv@gmail.com</p>
-                <p>Phone: +91 94007 35527</p>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo" style="color: #fff;">Poslyt<span class="logo-badge">POS</span></a>
+                    <p>The high-speed restaurant billing application and POS system designed for modern food counters, quick-service eateries, and cafes.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#solutions">Solutions</a></li>
+                        <li><a href="index.html#gallery">Screenshots</a></li>
+                        <li><a href="index.html#demo">Request Demo</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+91 89073 44527</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>munasirpv@gmail.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-globe"></i>
+                            <span>poslyt.online</span>
+                        </li>
+                    </ul>
+                </div>
             </div>
-            <br><br>
-            <p style="font-size: 0.9rem; color: #777;">&copy; 2024 Poslyt. All rights reserved. | <a
-                    href="privacy-policy.html" style="color: #999;">Privacy Policy</a></p>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Poslyt. All rights reserved.</p>
+                <div>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+            </div>
         </div>
     </footer>
 

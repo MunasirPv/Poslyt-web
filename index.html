@@ -9,9 +9,9 @@
     <title>Poslyt - Restaurant Billing App & POS System for Food Counters</title>
     <meta name="title" content="Poslyt - Restaurant Billing App & POS System for Food Counters">
     <meta name="description"
-        content="Poslyt is the best restaurant billing app and POS system for food counters. Manage orders, menus, and reports with ease. Supports Android POS, thermal printing, and Sunmi devices.">
+        content="Poslyt is the modern restaurant billing app and POS system for food counters, cafes, and QSRs. Manage orders, thermal printing, and sales reports with high speed and real-time cloud sync.">
     <meta name="keywords"
-        content="pos, billing app, restaurant pos, food counter billing, android pos, thermal printer support, restaurant billing software, poslyt">
+        content="pos, billing app, restaurant pos, food counter billing, android pos, cloud pos, thermal printer support, sunmi pos, restaurant billing software, poslyt">
     <meta name="robots" content="index, follow">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="language" content="English">
@@ -22,7 +22,7 @@
     <meta property="og:url" content="https://poslyt.online/">
     <meta property="og:title" content="Poslyt - Restaurant Billing App & POS System for Food Counters">
     <meta property="og:description"
-        content="Poslyt is the best restaurant billing app and POS system for food counters. Manage orders, menus, and reports with ease. Supports Android POS, thermal printing, and Sunmi devices.">
+        content="Poslyt is the modern restaurant billing app and POS system for food counters, cafes, and QSRs. Manage orders, thermal printing, and sales reports with high speed and real-time cloud sync.">
     <meta property="og:image" content="https://poslyt.online/images/Screenshot_1769054291.png">
 
     <!-- Twitter -->
@@ -30,97 +30,207 @@
     <meta property="twitter:url" content="https://poslyt.online/">
     <meta property="twitter:title" content="Poslyt - Restaurant Billing App & POS System for Food Counters">
     <meta property="twitter:description"
-        content="Poslyt is the best restaurant billing app and POS system for food counters. Manage orders, menus, and reports with ease. Supports Android POS, thermal printing, and Sunmi devices.">
+        content="Poslyt is the modern restaurant billing app and POS system for food counters, cafes, and QSRs. Manage orders, thermal printing, and sales reports with high speed and real-time cloud sync.">
     <meta property="twitter:image" content="https://poslyt.online/images/Screenshot_1769054291.png">
 
-    <link rel="stylesheet" href="style.css">
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7024948825404469"
-        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7024948825404469" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
     <!-- Header -->
-    <header>
+    <header id="site-header">
         <div class="container">
             <nav>
-                <a href="#" class="logo">Poslyt<span style="color:var(--dark)">.</span></a>
-                <div class="nav-links">
+                <a href="#" class="logo">
+                    Poslyt<span class="logo-badge">POS</span>
+                </a>
+
+                <div class="nav-links" id="navLinks">
                     <a href="#features">Features</a>
+                    <a href="#solutions">Solutions</a>
                     <a href="#gallery">Screenshots</a>
-                    <a href="#pricing">Pricing</a>
+                    <a href="#demo">Request Demo</a>
                     <a href="#contact">Contact</a>
                 </div>
-                <a href="#pricing" class="btn">Get Started</a>
+
+                <div class="nav-actions">
+                    <button class="btn btn-primary open-demo-btn">
+                        <i class="fas fa-calendar-check"></i> Book a Demo
+                    </button>
+                    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
             </nav>
         </div>
     </header>
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="bg-pattern"></div>
-        <div class="container">
+        <div class="container hero-container">
             <div class="hero-content">
-                <h1>Manage Your Food Counter <span style="color:var(--primary)">Effortlessly</span></h1>
-                <p>Streamline your billing, track daily sales, and manage your menu in seconds. The ultimate POS
-                    solution designed for speed and simplicity.</p>
-                <div style="display: flex; gap: 15px;">
-                    <a href="#pricing" class="btn">Buy Now - ₹5000</a>
-                    <a href="#features" class="btn"
-                        style="background: white; color: var(--text-color); box-shadow: 0 5px 15px rgba(0,0,0,0.05)">Learn
-                        More</a>
+                <div class="badge-pill">
+                    <i class="fas fa-cloud"></i> Fast, Cloud-Powered POS for Food Businesses
+                </div>
+                <h1>Smart Restaurant Billing Built for <span class="gradient-text">Speed & Simplicity</span></h1>
+                <p>Streamline your food counter billing, process orders in under 2 seconds, connect thermal & Sunmi printers instantly, and track daily sales effortlessly in real time.</p>
+                
+                <div class="hero-cta">
+                    <button class="btn btn-primary open-demo-btn">
+                        <i class="fas fa-rocket"></i> Request a Free Demo
+                    </button>
+                    <a href="#features" class="btn btn-secondary">
+                        <i class="fas fa-compass"></i> Explore Features
+                    </a>
+                </div>
+
+                <div class="hero-highlights">
+                    <div class="hero-highlight-item">
+                        <i class="fas fa-check-circle"></i> Real-Time Cloud Sync
+                    </div>
+                    <div class="hero-highlight-item">
+                        <i class="fas fa-check-circle"></i> Bluetooth & Sunmi Printing
+                    </div>
+                    <div class="hero-highlight-item">
+                        <i class="fas fa-check-circle"></i> Zero Training Needed
+                    </div>
                 </div>
             </div>
-            <div class="hero-image">
-                <!-- Using one of the screenshots as the hero image -->
-                <img src="images/Screenshot_1769054291.png" alt="Poslyt Dashboard Interface">
+
+            <div class="hero-mockup-wrap">
+                <div class="floating-pill floating-pill-1 green">
+                    <div class="icon-bubble"><i class="fas fa-cloud"></i></div>
+                    <div class="floating-pill-text">
+                        Cloud Connected
+                        <span>Live Sales & Order Sync</span>
+                    </div>
+                </div>
+
+                <div class="mockup-frame">
+                    <img src="images/Screenshot_1769054291.png" alt="Poslyt POS Dashboard">
+                </div>
+
+                <div class="floating-pill floating-pill-2">
+                    <div class="icon-bubble"><i class="fas fa-print"></i></div>
+                    <div class="floating-pill-text">
+                        Instant Thermal Print
+                        <span>Sunmi & Bluetooth ESC/POS</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
+    <!-- Trust / Metrics Bar -->
+    <div class="trust-bar">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>&lt; 2s</h3>
+                    <p>Order Checkout Speed</p>
+                </div>
+                <div class="metric-card">
+                    <h3>99.9%</h3>
+                    <p>Cloud Sync & Uptime</p>
+                </div>
+                <div class="metric-card">
+                    <h3>50+</h3>
+                    <p>Supported Hardware Devices</p>
+                </div>
+                <div class="metric-card">
+                    <h3>24/7</h3>
+                    <p>Dedicated Onboarding</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Features Section -->
     <section id="features" class="section features">
         <div class="container">
-            <h2>Why Choose Poslyt?</h2>
+            <h2>Everything Your Food Counter Needs</h2>
+            <p class="section-subtitle">Engineered specifically for quick-service food counters, cafes, and restaurants where every second counts.</p>
+
             <div class="features-grid">
                 <!-- Feature 1 -->
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-cash-register"></i></div>
-                    <h3>Smart Billing</h3>
-                    <p>Create new orders instantly with a user-friendly interface designed for high-speed counters.</p>
+                    <h3>Lightning Fast Billing</h3>
+                    <p>Punch orders in rapid succession with a clean touch interface designed for high-volume order counters.</p>
                 </div>
+
                 <!-- Feature 2 -->
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
-                    <h3>Detailed Reports</h3>
-                    <p>Get insights with daily and monthly reports. Export to PDF/Excel or print directly.</p>
+                    <div class="feature-icon"><i class="fas fa-print"></i></div>
+                    <h3>Hardware & Thermal Ready</h3>
+                    <p>Direct plug-and-play support for Sunmi POS handhelds, external Bluetooth thermal printers, and USB cash drawers.</p>
                 </div>
+
                 <!-- Feature 3 -->
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-utensils"></i></div>
-                    <h3>Menu Management</h3>
-                    <p>Easily add, edit, or remove categories and items. Organize your menu your way.</p>
+                    <div class="feature-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Real-Time Cloud Sync</h3>
+                    <p>Access live sales from anywhere, manage menus centrally, and keep multi-counter branches seamlessly synchronized in real time.</p>
                 </div>
+
                 <!-- Feature 4 -->
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-pause-circle"></i></div>
-                    <h3>Held Bills</h3>
-                    <p>Put bills on hold and recall them later. Perfect for busy times and flexible ordering.</p>
+                    <h3>Hold & Recall Orders</h3>
+                    <p>Put pending bills on hold and recall them with one tap. Ideal for busy peak hours and multiple queue management.</p>
                 </div>
+
                 <!-- Feature 5 -->
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-users-cog"></i></div>
-                    <h3>User Roles</h3>
-                    <p>Create separate logins for staff. Manage permissions to control who can edit or delete.</p>
+                    <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Menu & Category Control</h3>
+                    <p>Organize items by categories, manage item pricing, toggle availability, and configure add-ons in real time.</p>
                 </div>
+
                 <!-- Feature 6 -->
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-print"></i></div>
-                    <h3>Hardware Ready</h3>
-                    <p>Seamlessly connects with external Bluetooth printers and Sunmi POS devices.</p>
+                    <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Daily Sales & Tax Insights</h3>
+                    <p>View daily revenue, best-selling dishes, payment breakdown (Cash, UPI, Card), and export reports effortlessly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="section solutions">
+        <div class="container">
+            <h2>Tailored for Every Food Business</h2>
+            <p class="section-subtitle">Whether you operate a single counter or a growing chain, Poslyt adapts to your workflow.</p>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <span class="sol-icon">🍔</span>
+                    <h4>QSRs & Fast Food</h4>
+                    <p>Rapid item punch-in and instant KOT receipt generation.</p>
+                </div>
+                <div class="solution-card">
+                    <span class="sol-icon">☕</span>
+                    <h4>Cafes & Juice Bars</h4>
+                    <p>Clean menu layout with customize options and held order tabs.</p>
+                </div>
+                <div class="solution-card">
+                    <span class="sol-icon">🚚</span>
+                    <h4>Food Trucks & Kiosks</h4>
+                    <p>Compact, portable handheld POS on Sunmi & Android devices.</p>
+                </div>
+                <div class="solution-card">
+                    <span class="sol-icon">🍰</span>
+                    <h4>Bakeries & Desserts</h4>
+                    <p>Quick barcode and fast category search for high item menus.</p>
                 </div>
             </div>
         </div>
@@ -129,43 +239,52 @@
     <!-- Gallery Section -->
     <section id="gallery" class="gallery">
         <div class="container">
-            <h2>App Interface</h2>
+            <h2>Intuitive Application Interface</h2>
+            <p class="section-subtitle">Crafted with modern usability standards to keep your counter staff efficient.</p>
         </div>
+
         <div class="marquee">
             <div class="marquee-content" id="marquee-content">
-                <!-- Images will be populated here -->
-                <div class="gallery-item"><img src="images/Screenshot_1769054291.png" alt="App Screenshot"></div>
-                <div class="gallery-item"><img src="images/Screenshot_1769054301.png" alt="App Screenshot"></div>
-                <div class="gallery-item"><img src="images/Screenshot_1769054305.png" alt="App Screenshot"></div>
-                <div class="gallery-item"><img src="images/Screenshot_1769054316.png" alt="App Screenshot"></div>
-                <div class="gallery-item"><img src="images/Screenshot_1769054399.png" alt="App Screenshot"></div>
-                <div class="gallery-item"><img src="images/Screenshot_1769054424.png" alt="App Screenshot"></div>
-                <div class="gallery-item"><img src="images/Screenshot_1769054427.png" alt="App Screenshot"></div>
-                <div class="gallery-item"><img src="images/Screenshot_1769054486.png" alt="App Screenshot"></div>
-                <div class="gallery-item"><img src="images/Screenshot_1769054503.png" alt="App Screenshot"></div>
-                <div class="gallery-item"><img src="images/Screenshot_1769054512.png" alt="App Screenshot"></div>
+                <div class="gallery-card"><img src="images/Screenshot_1769054291.png" alt="POS Dashboard"></div>
+                <div class="gallery-card"><img src="images/Screenshot_1769054301.png" alt="POS Menu Ordering"></div>
+                <div class="gallery-card"><img src="images/Screenshot_1769054305.png" alt="Checkout Screen"></div>
+                <div class="gallery-card"><img src="images/Screenshot_1769054316.png" alt="Order Summary"></div>
+                <div class="gallery-card"><img src="images/Screenshot_1769054399.png" alt="Held Bills"></div>
+                <div class="gallery-card"><img src="images/Screenshot_1769054424.png" alt="Daily Reports"></div>
+                <div class="gallery-card"><img src="images/Screenshot_1769054486.png" alt="Sales Analytics"></div>
+                <div class="gallery-card"><img src="images/Screenshot_1769054503.png" alt="Settings & Printer Config"></div>
             </div>
         </div>
     </section>
 
-    <!-- Pricing Section -->
-    <section id="pricing" class="section pricing">
+    <!-- Demo & CTA Section (Replaced Hardcoded Price) -->
+    <section id="demo" class="demo-cta-section">
         <div class="container">
-            <h2>Simple Pricing</h2>
-            <p>One-time payment. No hidden monthly fees.</p>
-            <br>
-            <div class="pricing-card">
-                <h3>Lifetime License</h3>
-                <div class="price"><span>₹</span>5000</div>
-                <ul class="pricing-features">
+            <div class="demo-cta-box">
+                <div class="demo-cta-text">
+                    <h2>Ready to Modernize Your Food Counter?</h2>
+                    <p>Experience the speed and simplicity of Poslyt. Request a free demo and customized setup tailored for your restaurant or food counter.</p>
+                    
+                    <div class="benefits-list">
+                        <div class="benefit-item"><i class="fas fa-check-circle"></i> Free Installation & Onboarding</div>
+                        <div class="benefit-item"><i class="fas fa-check-circle"></i> Sunmi & Bluetooth Thermal Ready</div>
+                        <div class="benefit-item"><i class="fas fa-check-circle"></i> Regular Feature Updates</div>
+                        <div class="benefit-item"><i class="fas fa-check-circle"></i> Dedicated Technical Support</div>
+                    </div>
+                </div>
 
-                    <li><span class="check-icon">✓</span> Free Installation Support</li>
-                    <li><span class="check-icon">✓</span> Lifetime Updates</li>
-                    <li><span class="check-icon">✓</span> Bluetooth Printer Support</li>
-                    <li><span class="check-icon">✓</span> Daily & Monthly Reports</li>
-                </ul>
-                <br>
-                <a href="#contact" class="btn" style="width: 100%;">Buy Now</a>
+                <div class="demo-cta-card">
+                    <h3>Get a Custom Demo</h3>
+                    <p>Talk to our product specialists and see how Poslyt fits your business.</p>
+                    <button class="btn btn-primary open-demo-btn">
+                        <i class="fas fa-paper-plane"></i> Request Demo & Quote
+                    </button>
+                    <div style="margin-top: 14px;">
+                        <a href="https://wa.me/918907344527?text=Hi%20Poslyt%20team,%20I%20am%20interested%20in%20a%20demo%20for%20my%20food%20counter" target="_blank" class="btn btn-whatsapp" style="width: 100%;">
+                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -173,42 +292,115 @@
     <!-- Footer -->
     <footer id="contact">
         <div class="container">
-            <h2>Get In Touch</h2>
-            <p>Ready to upgrade your food counter? Contact us today.</p>
-            <div class="contact-info">
-                <h3>Poslyt Team</h3>
-                <!-- Placeholder contact info, user check needed -->
-                <p>Email: munasirpv@gmail.com</p>
-                <p>Phone: +91 94007 35527</p>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Poslyt<span class="logo-badge">POS</span></a>
+                    <p>The high-speed restaurant billing application and POS system designed for modern food counters, quick-service eateries, and cafes.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#solutions">Solutions</a></li>
+                        <li><a href="#gallery">Screenshots</a></li>
+                        <li><a href="#demo">Request Demo</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+91 89073 44527</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>munasirpv@gmail.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-globe"></i>
+                            <span>poslyt.online</span>
+                        </li>
+                    </ul>
+                </div>
             </div>
-            <br><br>
-            <p style="font-size: 0.9rem; color: #777;">&copy; 2024 Poslyt. All rights reserved. | <a
-                    href="privacy-policy.html" style="color: #999;">Privacy Policy</a></p>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Poslyt. All rights reserved.</p>
+                <div>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <!-- Contact Modal -->
+    <!-- Floating WhatsApp Quick Action Button -->
+    <a href="https://wa.me/918907344527?text=Hi%20Poslyt%20team,%20I%20would%20like%20to%20know%20more%20about%20Poslyt%20POS" target="_blank" class="floating-whatsapp-btn" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Contact & Demo Modal -->
     <div id="contactModal" class="modal">
         <div class="modal-content">
-            <span class="close-btn">&times;</span>
-            <h2>Get Poslyt</h2>
-            <p>Fill out the form below and we will get back to you shortly.</p>
+            <span class="close-btn" id="closeModalBtn">&times;</span>
+            <div class="modal-header">
+                <h2>Request a Free Demo</h2>
+                <p>Fill out the details below and our team will get in touch with you shortly.</p>
+            </div>
             <form id="contactForm">
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" name="name" placeholder="e.g. John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone" required>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="restaurant_name">Restaurant / Business Name</label>
+                        <input type="text" id="restaurant_name" name="restaurant_name" placeholder="e.g. Taza Cafe">
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City / Location</label>
+                        <input type="text" id="city" name="city" placeholder="e.g. Dubai, Calicut">
+                    </div>
                 </div>
+
                 <div class="form-group">
-                    <label for="message">Message (Optional)</label>
-                    <textarea id="message" name="message" rows="3"></textarea>
+                    <label for="email">Email Address (Optional)</label>
+                    <input type="email" id="email" name="email" placeholder="name@example.com">
                 </div>
-                <button type="submit" class="btn" style="width: 100%;">Submit Inquiry</button>
+
+                <div class="form-group">
+                    <label for="message">Message / Requirements (Optional)</label>
+                    <textarea id="message" name="message" rows="3" placeholder="Tell us about your counter setup or hardware needs..."></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-paper-plane"></i> Submit Inquiry
+                </button>
             </form>
         </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Inquiry submitted successfully!</span>
     </div>
 
     <script src="script.js"></script>

@@ -55,7 +55,7 @@ To change the destination:
 
 For support or inquiries regarding the Poslyt app:
 - **Email**: munasirpv@gmail.com
-- **Phone**: +91 94007 35527
+- **Phone**: +91 89073 44527
 
 ---
 &copy; 2024 Poslyt. All rights reserved.
