@@ -6,21 +6,42 @@
   const submitButton = form.querySelector("button[type='submit']");
   const submitLabel = submitButton?.querySelector("[data-submit-label]");
   const turnstileContainer = document.querySelector("[data-turnstile]");
-  const productionApi = "https://api.poslyt.online/api/v1/public/inquiries";
+  const turnstileStatus = document.querySelector("[data-turnstile-status]");
+  const turnstileLabel = document.querySelector("[data-turnstile-label]");
+  const publicConfig = window.POSLYT_PUBLIC_CONFIG || {};
+  const productionApi = publicConfig.inquiryApiUrl;
   const localApi = "http://localhost:8080/api/v1/public/inquiries";
   const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
   const apiUrl = isLocal ? localApi : productionApi;
   const localTurnstileKey = "1x00000000000000000000AA";
-  const configuredKey = document.querySelector("meta[name='poslyt-turnstile-site-key']")?.content.trim();
+  const configuredKey = String(publicConfig.turnstileSiteKey || "").trim();
   const siteKey = isLocal ? localTurnstileKey : configuredKey;
+  const turnstileScript = document.querySelector("script[src*='challenges.cloudflare.com/turnstile']");
+  const turnstileDeadline = Date.now() + 8000;
   let turnstileToken = "";
   let turnstileWidgetId;
   let submitting = false;
+  let challengeUnavailable = false;
 
-  const showStatus = (message, type) => {
+  const setChallengeState = (state, message) => {
+    turnstileStatus?.setAttribute("data-state", state);
+    if (turnstileLabel) turnstileLabel.textContent = message;
+  };
+
+  const markChallengeUnavailable = () => {
+    if (challengeUnavailable || turnstileWidgetId !== undefined) return;
+    challengeUnavailable = true;
+    turnstileContainer?.setAttribute("data-unavailable", "true");
+    setChallengeState("unavailable", "Security check unavailable. Use WhatsApp or retry after refreshing.");
+  };
+
+  turnstileScript?.addEventListener("error", markChallengeUnavailable, { once: true });
+
+  const showStatus = (message, type, source = "form") => {
     if (!status) return;
     status.textContent = message;
     status.className = `form-status form-status--${type} is-visible`;
+    status.dataset.source = source;
     status.setAttribute("role", type === "error" ? "alert" : "status");
     status.focus({ preventScroll: true });
   };
@@ -29,6 +50,7 @@
     if (!status) return;
     status.textContent = "";
     status.className = "form-status";
+    delete status.dataset.source;
   };
 
   const setSubmitting = (active) => {
@@ -37,6 +59,7 @@
     submitButton.disabled = active;
     submitButton.setAttribute("aria-busy", String(active));
     if (submitLabel) submitLabel.textContent = active ? "Sending request..." : "Request my demo";
+    if (active) setChallengeState("submitting", "Security check complete. Sending request...");
   };
 
   const fields = {
@@ -84,31 +107,52 @@
   };
 
   const renderTurnstile = () => {
-    if (!turnstileContainer || !siteKey || siteKey.includes("REPLACE")) {
-      turnstileContainer?.setAttribute("data-unavailable", "true");
+    if (window.POSLYT_TURNSTILE_FAILED) {
+      markChallengeUnavailable();
+      return;
+    }
+    if (!turnstileContainer || !apiUrl || !siteKey || siteKey.includes("__TURNSTILE")) {
+      markChallengeUnavailable();
       return;
     }
     if (!window.turnstile) {
+      if (Date.now() >= turnstileDeadline) {
+        markChallengeUnavailable();
+        return;
+      }
       window.setTimeout(renderTurnstile, 100);
       return;
     }
     turnstileWidgetId = window.turnstile.render(turnstileContainer, {
       sitekey: siteKey,
+      action: "book_demo",
       theme: "light",
       size: "flexible",
       callback: (token) => {
         turnstileToken = token;
-        clearStatus();
+        setChallengeState("ready", "Security check complete. Ready to submit.");
+        if (status?.dataset.source === "challenge") clearStatus();
       },
       "expired-callback": () => {
         turnstileToken = "";
-        showStatus("The security check expired. Please complete it again.", "error");
+        setChallengeState("expired", "Security check expired. Complete it again to continue.");
+        showStatus("The security check expired. Please complete it again.", "error", "challenge");
       },
       "error-callback": () => {
         turnstileToken = "";
-        showStatus("The security check could not load. Please refresh or contact us on WhatsApp.", "error");
+        challengeUnavailable = true;
+        setChallengeState("unavailable", "Security check unavailable. Use WhatsApp or refresh to retry.");
+        showStatus("The security check could not load. Please refresh or contact us on WhatsApp.", "error", "challenge");
       },
     });
+  };
+
+  const resetChallenge = () => {
+    turnstileToken = "";
+    if (window.turnstile && turnstileWidgetId !== undefined) {
+      setChallengeState("loading", "Refreshing security check...");
+      window.turnstile.reset(turnstileWidgetId);
+    }
   };
 
   form.addEventListener("input", (event) => {
@@ -128,13 +172,15 @@
     }
 
     if (form.elements.namedItem("website")?.value) {
-      showStatus("Your request has been received.", "success");
-      form.reset();
+      showStatus("We could not submit your request. Please refresh or use WhatsApp.", "error");
       return;
     }
 
     if (!turnstileToken) {
-      showStatus("Please complete the security check before submitting.", "error");
+      const message = challengeUnavailable
+        ? "The security check is unavailable. Please refresh or contact us on WhatsApp."
+        : "Please complete the security check before submitting.";
+      showStatus(message, "error");
       turnstileContainer?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -160,8 +206,7 @@
 
       if (response.status === 201 && body.success === true) {
         form.reset();
-        turnstileToken = "";
-        if (window.turnstile && turnstileWidgetId !== undefined) window.turnstile.reset(turnstileWidgetId);
+        resetChallenge();
         showStatus("Thanks. Your demo request is confirmed and our team will contact you shortly.", "success");
         return;
       }
@@ -174,11 +219,13 @@
       } else {
         showStatus(body.message || "We could not submit your request. Your details are still here, so you can retry or use WhatsApp.", "error");
       }
+      resetChallenge();
     } catch (error) {
       const message = error.name === "AbortError"
         ? "The request timed out. Your details are still here, so you can retry or contact us on WhatsApp."
         : "The service is currently unreachable. Your details are still here, so you can retry or contact us on WhatsApp.";
       showStatus(message, "error");
+      resetChallenge();
     } finally {
       window.clearTimeout(timeout);
       setSubmitting(false);

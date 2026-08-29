@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "serve": "serve --listen 4173 --no-clipboard .",
-    "lint": "html-validate \"*.html\" && stylelint \"assets/css/**/*.css\" && node --check assets/js/site.js && node --check assets/js/demo.js",
+    "build": "node scripts/build.mjs",
+    "lint": "html-validate \"*.html\" && stylelint \"assets/css/**/*.css\" && node --check assets/js/site.js && node --check assets/js/config.js && node --check assets/js/demo.js && node --check scripts/build.mjs",
     "test:links": "node tests/check-links.mjs",
     "test": "playwright test"
   },
