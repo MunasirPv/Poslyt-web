@@ -1,0 +1,14 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "attribute-boolean-style": "off",
+    "doctype-style": "off",
+    "element-required-attributes": "off",
+    "long-title": "off",
+    "no-inline-style": "off",
+    "prefer-button": "off",
+    "require-sri": "off",
+    "tel-non-breaking": "off",
+    "valid-id": "off"
+  }
+}

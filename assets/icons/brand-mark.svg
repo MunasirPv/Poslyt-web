@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-labelledby="title">
+  <title id="title">Poslyt</title>
+  <path fill="#673AB7" d="M4 4h22c5.523 0 10 4.477 10 10v8c0 5.523-4.477 10-10 10H16L7 38v-6H4V4Z"/>
+  <path fill="#fff" d="M14 12h9.25a6.75 6.75 0 0 1 0 13.5H19V29h-5V12Zm5 4.5V21h4.25a2.25 2.25 0 0 0 0-4.5H19Z"/>
+</svg>
