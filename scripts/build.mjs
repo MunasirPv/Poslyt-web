@@ -35,7 +35,10 @@ const rootFiles = [
   "app-ads.txt",
 ];
 
+const pageDirectories = ["in", "ae", "features", "resources"];
+
 await Promise.all(rootFiles.map((file) => cp(path.join(root, file), path.join(output, file))));
+await Promise.all(pageDirectories.map((directory) => cp(path.join(root, directory), path.join(output, directory), { recursive: true })));
 await cp(path.join(root, "assets"), path.join(output, "assets"), { recursive: true });
 
 const configPath = path.join(output, "assets/js/config.js");

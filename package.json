@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "serve": "serve --listen 4173 --no-clipboard .",
-    "build": "node scripts/build.mjs",
-    "lint": "html-validate \"*.html\" && stylelint \"assets/css/**/*.css\" && node --check assets/js/site.js && node --check assets/js/config.js && node --check assets/js/demo.js && node --check scripts/build.mjs",
+    "build": "node tests/check-links.mjs && node tests/check-seo.mjs && node scripts/build.mjs",
+    "lint": "html-validate \"*.html\" \"in/*.html\" \"ae/*.html\" \"features/*.html\" \"resources/*.html\" && stylelint \"assets/css/**/*.css\" && node --check assets/js/site.js && node --check assets/js/config.js && node --check assets/js/demo.js && node --check assets/js/resources.js && node --check scripts/build.mjs && node --check tests/check-seo.mjs",
     "test:links": "node tests/check-links.mjs",
+    "test:seo": "node tests/check-seo.mjs",
     "test": "playwright test"
   },
   "devDependencies": {

@@ -8,6 +8,9 @@ Static public website for the Poslyt restaurant POS billing product and its Posl
 - `pos.html` - complete PoslytMob billing workflow
 - `admin.html` - PoslytAdmin merchant workspace
 - `demo.html` - protected demo inquiry form
+- `in/` and `ae/` - India and UAE restaurant POS landing pages
+- `features/` - focused operational POS workflows
+- `resources/` - searchable guide and checklist library
 - `privacy-policy.html` and `terms.html` - legal pages
 
 Production uses Vercel clean URLs and the canonical origin `https://www.poslyt.online`.
@@ -37,9 +40,12 @@ Open `http://127.0.0.1:4173`. The demo form uses Cloudflare's always-pass test w
 ```bash
 npm run lint
 npm run test:links
+npm run test:seo
 npm test
 ```
 
 Run `npm run build` with a real `TURNSTILE_SITE_KEY` to perform the same production configuration check used by Vercel.
 
 The shipped site has no JavaScript application runtime. Node dependencies are development-only validation and browser-testing tools.
+
+Search Console, Bing, monthly reporting, content review, and authority work are documented in [docs/SEO_RUNBOOK.md](docs/SEO_RUNBOOK.md).

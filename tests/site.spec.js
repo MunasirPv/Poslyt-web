@@ -19,7 +19,13 @@ async function fillDemoForm(page) {
   await page.locator("#phone").fill("+971 50 000 0000");
 }
 
-const pages = ["index.html", "pos.html", "admin.html", "demo.html", "privacy-policy.html", "terms.html"];
+const pages = [
+  "index.html", "pos.html", "admin.html", "demo.html", "privacy-policy.html", "terms.html",
+  "in/restaurant-pos.html", "ae/restaurant-pos.html",
+  "features/offline-restaurant-pos.html", "features/kot-kitchen.html", "features/table-billing.html", "features/register-receipts.html",
+  "resources/index.html", "resources/restaurant-pos-buying-guide-india.html", "resources/restaurant-pos-buying-guide-uae.html",
+  "resources/offline-pos-checklist.html", "resources/kot-kitchen-workflow-guide.html", "resources/register-closing-checklist.html", "resources/receipt-kitchen-printer-guide.html",
+];
 for (const path of pages) {
   test(`${path} loads without horizontal overflow`, async ({ page }) => {
     const errors = [];
@@ -66,6 +72,40 @@ test("POS page shows the complete captured billing workflow", async ({ page }) =
     await expect(page.locator(`img[src*='${asset}']`).first()).toBeAttached();
   }
 });
+
+test("regional pages have reciprocal market links and POS-first headings", async ({ page }) => {
+  for (const [path, heading] of [["/in/restaurant-pos.html", /Restaurant billing/], ["/ae/restaurant-pos.html", /Restaurant billing/]]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(heading);
+    await expect(page.locator('link[rel="alternate"][hreflang="en-IN"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="alternate"][hreflang="en-AE"]')).toHaveCount(1);
+    await expect(page.getByRole("link", { name: /Book .*POS demo/i }).first()).toBeVisible();
+  }
+});
+
+test("resource search filters guides without changing layout", async ({ page }) => {
+  await page.goto("/resources/index.html");
+  await page.locator("[data-resource-search]").fill("printer");
+  await expect(page.locator("[data-resource-card]:visible")).toHaveCount(1);
+  await expect(page.locator("[data-resource-status]")).toContainText("1 guide shown");
+});
+
+for (const viewport of [
+  { width: 360, height: 800 },
+  { width: 768, height: 1024 },
+  { width: 1280, height: 800 },
+  { width: 1440, height: 900 },
+]) {
+  test(`priority SEO pages fit ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    for (const path of ["/in/restaurant-pos.html", "/ae/restaurant-pos.html", "/resources/index.html"]) {
+      await page.goto(path);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(1);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    }
+  });
+}
 
 test.describe("demo form", () => {
   test.beforeEach(async ({ page }) => {
@@ -123,6 +163,27 @@ test.describe("demo form", () => {
     await expect(page.locator("[data-form-status]")).toContainText("confirmed");
     await expect(page.locator("#name")).toHaveValue("");
     expect(requests).toBe(1);
+  });
+
+  test("sends first-touch market and campaign attribution", async ({ page }) => {
+    let requestBody;
+    await page.route("**/api/v1/public/inquiries", async (route) => {
+      requestBody = route.request().postDataJSON();
+      return route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify({ success: true, message: "Created", id: 46 }) });
+    });
+    await page.goto("/ae/restaurant-pos?utm_source=google&utm_medium=organic&utm_campaign=uae-pos");
+    await page.goto("/demo.html");
+    await fillDemoForm(page);
+    await page.getByRole("button", { name: "Request my demo" }).click();
+    await expect(page.locator("[data-form-status]")).toContainText("confirmed");
+    expect(requestBody.attribution).toEqual({
+      market: "AE",
+      landing_path: "/ae/restaurant-pos",
+      referrer_host: "",
+      utm_source: "google",
+      utm_medium: "organic",
+      utm_campaign: "uae-pos",
+    });
   });
 
   test("preserves fields when the API rejects the request", async ({ page }) => {

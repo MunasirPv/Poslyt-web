@@ -190,6 +190,10 @@
     );
     payload.turnstile_token = turnstileToken;
     payload.website = "";
+    payload.attribution = window.POSLYT_INQUIRY_ATTRIBUTION || {
+      market: "GLOBAL",
+      landing_path: window.location.pathname || "/demo",
+    };
 
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
